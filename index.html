@@ -52,11 +52,29 @@ footer{text-align:center;padding:25px;color:#a18da2;font:11px Arial;letter-spaci
 <section id="gallery">
 <p class="sub">EXPLORE</p>
 <h2>Загляни внутрь</h2>
+
 <div class="cards">
-<div class="card"><span>✿</span><h3>Портфолио</h3><p>Мои работы и примеры творчества.</p></div>
-<div class="card"><span>♡</span><h3>Прайс-лист</h3><p>Виды артов и стоимость заказов.</p></div>
-<div class="card"><span>✧</span><h3>Информация</h3><p>Правила и условия заказа.</p></div>
+  <div class="card" onclick="openWindow('portfolio')">
+    <span>✿</span><h3>Портфолио</h3>
+    <p>Мои работы и примеры творчества.</p>
+  </div>
+  <div class="card" onclick="openWindow('price')">
+    <span>♡</span><h3>Прайс-лист</h3>
+    <p>Виды артов и стоимость заказов.</p>
+  </div>
+  <div class="card" onclick="openWindow('info')">
+    <span>✧</span><h3>Информация</h3>
+    <p>Правила и условия заказа.</p>
+  </div>
 </div>
+
+<div id="popup" class="popup" onclick="if(event.target===this) closeWindow()">
+  <div class="popup-content">
+    <button onclick="closeWindow()">✕</button>
+    <div id="popup-text"></div>
+  </div>
+</div>
+
 </section>
 
 <section id="contact">
@@ -64,6 +82,34 @@ footer{text-align:center;padding:25px;color:#a18da2;font:11px Arial;letter-spaci
 <h2>Заказ и связь</h2>
 <p class="sub">Скоро здесь появится возможность оформить заказ.</p>
 </section>
+
+<script>
+function openWindow(type) {
+  const contents = {
+    portfolio: `
+      <h2>Моё портфолио ✿</h2>
+      <p>Здесь скоро появятся мои работы!</p>
+    `,
+    price: `
+      <h2>Прайс-лист ♡</h2>
+      <p>Цены на арты скоро появятся.</p>
+    `,
+    info: `
+      <h2>Информация ✧</h2>
+      <p>Перед заказом обсуди все детали со мной.</p>
+      <p>Оплата производится напрямую в Telegram Stars.</p>
+    `
+  };
+
+  document.getElementById('popup-text').innerHTML = contents[type];
+  document.getElementById('popup').style.display = 'flex';
+}
+
+function closeWindow() {
+  document.getElementById('popup').style.display = 'none';
+}
+</script>
+
 
 <footer>TSUYURI GALLERY · MADE WITH CARE</footer>
 </body>
