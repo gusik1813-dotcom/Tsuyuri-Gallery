@@ -5,42 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tsuyuri Gallery</title>
-.popup {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(70, 45, 75, 0.45);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.popup-content {
-  position: relative;
-  width: min(500px, 100%);
-  background: #fffafd;
-  color: #594b60;
-  border: 1px solid #e9cfe2;
-  border-radius: 22px;
-  padding: 35px 25px;
-  box-shadow: 0 15px 45px rgba(70, 45, 75, 0.2);
-}
-
-.popup-content button {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  border: 0;
-  background: transparent;
-  color: #594b60;
-  font-size: 22px;
-  cursor: pointer;
-}
-
-.card {
-  cursor: pointer;
-}<style>
+<style>
 *{box-sizing:border-box}
 body{
 margin:0;
@@ -64,6 +29,43 @@ h2{font-size:34px;font-weight:normal}
 .card{width:250px;padding:30px 20px;border:1px solid #eedfeb;border-radius:18px;background:white}
 .card span{font-size:30px;color:#bd8eac}
 .card p{font:13px/1.7 Arial;color:#98899b}
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(70, 45, 75, 0.45);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.popup-content {
+  position: relative;
+  width: min(650px, 100%);
+  max-height: 80vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #594b60;
+  border: 1px solid #e9cfe2;
+  border-radius: 22px;
+  padding: 45px 35px 35px;
+  box-shadow: 0 15px 45px rgba(70, 45, 75, 0.2);
+}
+
+.popup-content button {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  border: 0;
+  background: transparent;
+  color: #594b60;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.card {
+  cursor: pointer;}
 footer{text-align:center;padding:25px;color:#a18da2;font:11px Arial;letter-spacing:2px}
 </style>
 </head>
